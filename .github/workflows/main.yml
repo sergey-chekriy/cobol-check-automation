@@ -64,4 +64,4 @@ jobs:
           ZOWE_OPT_HOST: '204.90.115.200'
           ZOWE_OPT_PORT: '10443'
           ZOWE_OPT_REJECT_UNAUTHORIZED: 'false'
-        run: bash .github/scripts/run-pay-tests.sh DEPTPAY 2 
+        run: bash .github/scripts/run-pay-tests.sh DEPTPAY 3 
