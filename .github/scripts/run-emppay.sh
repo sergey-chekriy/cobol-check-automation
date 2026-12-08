@@ -22,7 +22,7 @@ fi
 
 report=$(zowe zos-jobs view spool-file-by-id "$job_id" "$report_id")
 printf '%s\n' "$report"
-# EMPPAY intentionally exercises both passing and failing assertions.
+# All four EMPPAY tests are expected to pass.
 awk '
   /^[[:space:]]*[0-9]+ TEST CASES WERE EXECUTED/ { total = $1 }
   /^[[:space:]]*PASS:/ { passed++ }
