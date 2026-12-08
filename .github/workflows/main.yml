@@ -4,9 +4,12 @@ on:
   push:
     branches: [main]
 
+concurrency: cobol-check-zxplore
+
 jobs:
   cobol-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v2
 
@@ -35,3 +38,12 @@ jobs:
           ZOWE_OPT_PORT: '10443'
           ZOWE_OPT_REJECT_UNAUTHORIZED: 'false'
         run: bash -e .github/scripts/zowe_operations.sh
+
+      - name: Run NUMBERS on z/OS and show test results
+        env:
+          ZOWE_OPT_USER: ${{ secrets.ZOWE_USERNAME }}
+          ZOWE_OPT_PASSWORD: ${{ secrets.ZOWE_PASSWORD }}
+          ZOWE_OPT_HOST: '204.90.115.200'
+          ZOWE_OPT_PORT: '10443'
+          ZOWE_OPT_REJECT_UNAUTHORIZED: 'false'
+        run: bash .github/scripts/run-numbers.sh
