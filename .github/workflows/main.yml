@@ -16,10 +16,10 @@ jobs:
           distribution: zulu
           java-version: '11'
 
-      - name: Run COBOL Check
+      - name: Setup Mainframe Environment and Upload COBOL Check
         env:
           ZOWE_USERNAME: ${{ secrets.ZOWE_USERNAME }}
           ZOWE_PASSWORD: ${{ secrets.ZOWE_PASSWORD }}
         run: |
-          java -version
-          echo "Running COBOL Check"name: COBOL Check Automation
+          chmod +x .github/scripts/zowe_operations.sh
+          .github/scripts/zowe_operations.sh
